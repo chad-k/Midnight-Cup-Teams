@@ -1,4 +1,5 @@
 # Midnight Cup
+# Check out my app at - https://chad-k.github.io/Midnight-Cup/teams.html
 
 A New Year’s Eve party game for 2–20 players on a shared screen. Open index.html in a modern browser. All HTML, styling and JavaScript are in this file. No build, backend or account is required.
 
