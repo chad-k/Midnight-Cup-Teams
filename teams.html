@@ -57,7 +57,7 @@ const name=i=>esc(s.names[i]),badge=t=>'<b class=badge>'+t+'</b>',hero=(a,b,c,d=
 function page(html,back=true){clearInterval(timer);$('nav').innerHTML=back?btn('Dashboard','home()'):'<small>NYE • 2027</small>';app.innerHTML=html;scrollTo(0,0)}
 
 function setup(){
- page(hero('Team edition • 2027','Midnight Cup','Two teams. Nine rounds. One secret mission each.')+
+ page(hero('Team edition • 2027','Midnight Cup','Two teams. Nine rounds, plus a secret mission bonus.')+
  '<div class="duo entry">'+ids.map(i=>'<section class="side '+(i?'b':'')+'"><small>Team '+(i?'B':'A')+'</small><label><input aria-label="Team '+(i?'B':'A')+' name" maxlength=24 id=n'+i+' value="'+name(i)+'"></label><label>Players · one per line or comma-separated<textarea rows=4 id=r'+i+' placeholder="Optional player names">'+esc(s.rosters[i].join('\n'))+'</textarea></label></section>').join('')+'</div>'+
  '<div class=wrap>'+btn('Shuffle teams','mix()')+btn(s.started?'Save teams':'Start championship','begin()','go')+'</div><section style="margin-top:18px"><small>How to play</small><p>Choose your own teams or paste all names into one box and shuffle. With seven players you’ll get a 4–3 split. Rotate within each team and give both sides the same time and attempts.</p><b>Win +3 &nbsp; · &nbsp; Draw +1 each &nbsp; · &nbsp; Loss 0</b><p>Each successful secret mission adds 1 point. Keep the device private while dealing missions. Skip any round you like.</p>'+supplies()+'</section>',!!s.started)
 }
@@ -78,7 +78,7 @@ function pts(k,a,i){return +k===9?a[i]:a[0]===a[1]?1:(a[i]-a[1-i])*(+k===6?-1:1)
 function home(){
  let total=ids.map(i=>Object.entries(s.scores).reduce((t,[k,a])=>t+pts(k,a,i),0)),n=Object.keys(s.scores).length,next=games.findIndex((g,i)=>!s.scores[i]),end=s.end
  let lead=total[0]===total[1]?'Level scores':name(total[0]>total[1]?0:1)
- page(hero(end?'Final standings':n+' / 10 scored',end?(total[0]===total[1]?'It’s a draw!':lead+' wins!'):'Game night','Win +3 · Draw +1 each · Mission +1',end?btn('Reopen scores','finish(false)','go'):!s.dealt&&!s.scores[9]?btn('Deal missions','play(9)','go'):next>=0?btn('Play '+games[next][0],'play('+next+')','go'):btn('Show results','finish(true)','go'))+
+ page(hero(end?'Final standings':n+' / 10 scored (incl. missions)',end?(total[0]===total[1]?'It’s a draw!':lead+' wins!'):'Game night','Win +3 · Draw +1 each · Mission +1',end?btn('Reopen scores','finish(false)','go'):!s.dealt&&!s.scores[9]?btn('Deal missions','play(9)','go'):next>=0?btn('Play '+games[next][0],'play('+next+')','go'):btn('Show results','finish(true)','go'))+
  '<div class=duo>'+ids.map(i=>'<section class="side '+(i?'b':'')+'"><small>Team '+(i?'B':'A')+'</small><h2>'+name(i)+'</h2><strong>'+total[i]+'</strong> pts<p>'+s.rosters[i].map(esc).join(' · ')+'</p></section>').join('')+'</div>'+supplies()+
  '<section><h2>Game lineup</h2><p>Round points are shown in team order.</p>'+games.map((g,i)=>btn('<div class=row>'+badge(i===9?'★':i+1)+'<span>'+g[0]+'</span>'+(s.scores[i]?'<b class=done>'+ids.map(j=>pts(i,s.scores[i],j)).join(' – ')+' pts</b>':'Play')+'</div>','play('+i+')','item')).join('')+(!end&&n?btn('Finish championship','finish(true)','wide'):'')+'</section><div class=wrap>'+btn('Edit teams','setup()')+btn('New party','resetParty()')+'</div>',false)
 }
@@ -88,7 +88,7 @@ let k,q,timer,deadline,left,started,showing=false
 const defaults={study:90,6:10}
 function duration(id){return s.times?.[id]??defaults[id]??games[id][4]}
 function timePanel(i){
- const labels=['Per prompt','Per player','Recall','Per turn','Per player','Per question','Target']
+ const labels=['Per prompt','Per team','Recall','Per turn','Per team','Per question','Target']
  if(i>6)return ''
  function field(id,label){return '<label>'+label+' (sec)<input type=number min=1 max=3600 required id=t'+id+' value="'+duration(id)+'"></label>'}
  return '<form class=timing onsubmit="changeTime(event)">'+countField(i)+(i===2?field('study','Study'):'')+field(i,labels[i])+'<button>Apply & reset timer</button></form>'
@@ -104,7 +104,7 @@ function changeTime(e){
  else if(k===6){started=null;$('result').textContent='Target • '+duration(k)+' s';$('activity').querySelector('button').textContent='Start'}
  else clock(duration(k))
 }
-function play(i){limits(i);k=i;q=0;started=null;let g=games[i],a=s.draft[i]||s.scores[i]||[]
+function play(i){seen.clear();limits(i);k=i;q=0;started=null;let g=games[i],a=s.draft[i]||s.scores[i]||[]
 page('<section class=game><small>'+(i===9?'Bonus':'Round 0'+(i+1))+'</small><h2>'+g[0]+'</h2><p>'+g[1]+'</p>'+timePanel(i)+'<div id=activity class=center></div><div id=clock class=center></div><br><small id=scoreTitle>'+g[2]+'</small><form onsubmit="score(event)">'+([3,7].includes(i)?ids.map(j=>'<label class=row><span>'+name(j)+'</span><input style="width:28px;height:28px" type=radio required name=winner id=v'+j+' oninput="draft()" '+(Number(a[j])?'checked':'')+'></label>').join(''):ids.map(j=>'<label class=row>'+badge(j+1)+'<span>'+name(j)+'</span><input aria-label="'+name(j)+'" id=v'+j+' oninput="draft()" '+(i===9?'type=checkbox style="width:26px;height:26px" '+(Number(a[j])?'checked':''):'required type=number min='+([3,7].includes(i)?1:0)+' max='+g[3]+' value="'+(a[j]??'')+'"')+'></label>').join(''))+'<button class="go wide">'+(s.scores[i]?'Update scores':'Save scores')+'</button></form>'+(s.scores[i]?btn('Remove round scores','removeRound()','wide'):'')+'</section>')
 if(prompts[i])card()
 else if(i===2)memory(false)
@@ -126,6 +126,7 @@ function checkGrid(){clearInterval(timer);$('clock').innerHTML='';$('activity').
 function recall(){ $('activity').innerHTML=btn('Reveal grid to check','checkGrid()','wide');clock(duration(2));toggleTimer()}
 function reaction(){let now=performance.now(),b=$('activity').querySelector('button');if(started===null){started=now;b.textContent='Stop';$('result').textContent='Counting…'}else{let ms=Math.round(now-started);$('result').textContent=(ms/1000).toFixed(3)+' s • Error '+Math.abs(ms-duration(6)*1000)+' ms';started=null;b.textContent='Next attempt'}}
 function mission(open=false){$('activity').innerHTML='<div class=prompt>'+name(q)+'<br>'+(open?s.missions[q]:'Team eyes only')+'</div>'+btn(open?'Hide & pass':'Reveal team mission',open?'pass()':'mission(true)','go')+(!open?'<div class=wrap style="margin-top:12px">'+ids.map(i=>btn(name(i),'q='+i+';mission()')).join('')+'</div>':'')}
-function pass(){if(q===ids.length-1){s.dealt=true;save();home()}else{q++;mission()}}
+const seen=new Set()
+function pass(){seen.add(q);const next=ids.find(i=>!seen.has(i));if(next===undefined){seen.clear();s.dealt=true;save();home()}else{q=next;mission()}}
 s.started?home():setup()
 </script></html>
