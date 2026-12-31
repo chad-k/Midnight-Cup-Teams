@@ -1,0 +1,131 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Midnight Cup • Team Edition</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101022;color:#faf9ff;font:16px/1.45 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:18px}header,.line,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}header{margin:6px 0 24px}strong{font-weight:950;letter-spacing:-.7px}small,.tag{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#c9f960}h1,h2,p{margin:8px 0 16px}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-.06em;line-height:1;font-weight:950}h2{letter-spacing:-.04em}p,aside{color:#c3c1db}button,input{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:#333252;color:white;min-width:0}button{font-weight:750;cursor:pointer}button:hover{filter:brightness(1.16)}button:active{transform:scale(.98)}.go{background:#cbfc62;color:#15162c}.hero,section{border-radius:24px;padding:24px;margin-bottom:16px;background:#1e1e38;border:1px solid #343453}.hero{background:linear-gradient(116deg,#6743df,#956aff);position:relative;overflow:hidden;padding:32px}.hero p{color:white}.hero>div{position:relative;max-width:70%}svg{position:absolute;right:2%;top:4%;height:92%;width:31%}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start}.row{padding:10px 0;border-bottom:1px solid #373651}.row:last-child{border:0}.row span{flex:1;overflow-wrap:anywhere}.badge{display:grid;place-items:center;border-radius:12px;background:#393356;color:#cebaff;width:38px;height:38px;font-size:14px;flex:none}.row input{width:100%}.row span+input{width:100px}.wide{width:100%;margin-top:16px}.muted{color:#b6b2cf;font-size:14px}.center{text-align:center}.prompt{background:#342966;padding:20px;border-radius:16px;font-size:24px;font-weight:800;text-align:center;margin:16px 0}.time{font-size:58px;font-weight:900;font-variant-numeric:tabular-nums;color:#cdff65}.wrap{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.item{display:block;text-align:left;width:100%;background:transparent;padding:0}.item .row{border-bottom:1px solid #353454}.item:hover{background:#292946}.done{color:#cafa63}.deck{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:clamp(25px,4vw,42px)}.deck div{background:#38355a;border-radius:10px;padding:5px}footer{text-align:center;padding:15px;color:#bbb7d3;font-size:13px}#app{overflow-wrap:anywhere}section.game{max-width:700px;margin:auto}button:disabled{opacity:.5}input:focus{outline:2px solid #c9fa61}
+@media(max-width:720px){.grid{display:block}.hero,section{padding:18px}main{padding:12px}.hero>div{max-width:78%}svg{width:26%;right:0}.hero p{font-size:14px}header{font-size:14px}.row button{padding:10px}.prompt{font-size:21px}}
+.tag,small{font-size:14px}.hero small{color:#fff}.row span{min-width:0}.row input{flex:1}.row span+input{flex:none}.wrap button{overflow-wrap:anywhere;max-width:100%}.timing{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:14px;background:#16162b;border-radius:16px;margin-bottom:16px}.timing label{font-size:14px;flex:1;min-width:115px}.timing input{display:block;width:100%;font-size:18px;margin-top:4px}.timing button{color:#cbfc62}#clock button{margin:3px}.timing select{display:block;background:#333252;color:white;padding:12px;border:none;border-radius:12px;font:18px system-ui;width:100%;margin-top:4px}.kit{border-radius:16px;background:#272743;padding:16px;margin-bottom:16px}.kit summary{font-weight:800;cursor:pointer;color:#cbfc62}.kit label{display:flex;align-items:start;gap:12px;margin-top:16px;color:#cac9df}.kit b{color:white}.kit input{flex:none;width:19px;height:19px;accent-color:#cbfc62}.kit p{margin:14px 0 0}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.side{--ink:#74e4ff;border-top:4px solid var(--ink);background:linear-gradient(150deg,#203653,#1d1d38)}.b{--ink:#ffb68e;background:linear-gradient(150deg,#483047,#1d1d38)}.side small,.side strong{color:var(--ink)}.side strong{font-size:48px;line-height:1}.side input,.side textarea{width:100%;display:block;margin:6px 0 12px;background:#10112499;border:0;border-radius:10px;color:white;padding:12px;font:inherit}.side label{font-size:15px;color:#e5e4fd}.side textarea{resize:vertical}.side h2{margin-bottom:4px}.side p{margin:8px 0}.item b.done{max-width:45%;text-align:right;font-size:14px}.item .row{padding:15px 6px}.side input{font-weight:800;font-size:20px}.side textarea::placeholder{color:#bfbfd7}.game .row span{font-weight:bold}.game .row:first-child span{color:#74e4ff}.game .row:nth-child(2) span{color:#ffb68e}@media(max-width:590px){.entry{grid-template-columns:1fr}.duo{gap:8px}.side{padding:14px}.side h2{font-size:20px}.hero>div{max-width:77%}header strong{font-size:13px}}</style>
+<main><header><strong>✦ &nbsp; MIDNIGHT CUP  /  TEAMS</strong><div id=nav></div></header><div id=app></div><footer id=foot>Two teams &nbsp; • &nbsp; One shared screen &nbsp; • &nbsp; Scores saved locally</footer></main>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',ids=[0,1],key='midnightCupTeams27v1',shuffle=a=>{a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let s={names:['Comets','Sparks'],rosters:[[],[]],scores:{},draft:{},missions:shuffle(['Get someone to high-five you twice.','Get someone to say “pineapple.”','Get someone to check the time.','Get someone to sing a few words.','Get someone to swap seats with you.','Get someone to take a selfie with you.','Get someone to imitate an animal.','Get someone to say “midnight.”','Get someone to name a movie.','Get someone to tell a joke.','Get someone to clap twice.','Get someone to show you a dance move.','Get someone to spell a word aloud.','Get someone to name a city in Europe.','Get someone to give you a fist bump.','Get someone to say “cheese.”','Get someone to describe a dream vacation.','Get someone to draw a star.','Get someone to say a color in another language.','Get someone to whistle or hum.','Get someone to count backwards.']),tiles:shuffle(Array.from('🎯🍉🎲🐢🌵🧁🚲🧲💎🍕🔑🥁🎁🦋👑⏰🌈🍋🚀🎸🐳🍩🎈⚽🍄🦊🧩🌙🏠🧸')).slice(0,20)}
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('foot').textContent='Storage unavailable. Keep this tab open to retain scores.'}}
+const art=`<svg viewBox="0 0 260 220" aria-hidden="true"><g transform="rotate(10 130 110)"><circle cx="130" cy="108" r="97" fill="#ffffff15"/><g stroke="#d5ff6a" fill="none" stroke-width="12"><path d="M83 56H40Q40 114 96 114M177 56H220Q220 114 164 114M130 120V170"/></g><path fill="#cefc61" d="M69 37H191Q188 143 130 143T69 37M103 160H157L171 181H89Z"/><rect x="78" y="178" width="104" height="22" rx="6" fill="#251e50"/><path fill="#6945d9" d="M130 54L139 73L161 76L145 92L149 113L130 103L111 113L115 92L99 76L121 73Z"/></g><path fill="white" d="M34 10l5 14 14 5-14 5-5 14-5-14-14-5 14-5ZM209 143l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/><path stroke="#ffafc6" stroke-width="8" d="M28 133l13 12M221 37l10-16M59 173l-8 16"/></svg>`
+const games=[
+['Don’t Match','Each team secretly writes three different answers per prompt and stars one. Cross out answers both teams wrote. Score 1 per remaining answer, or 2 for a surviving star. Add up each team’s points across prompts.','Points',60,60],
+['Cup Flip','Each team gets one timed relay. Flip a plastic cup from the edge of the table to land upside down. Reset and switch teammates after every attempt, cycling through your lineup. Count successful flips.','Successful flips',999,90],
+['Memory Grid','Study together. When the grid disappears, make one list per team. Reveal to check and count each correct object once.','Correct objects · 0–20',20,120],
+['Category Knockout','Alternate teams and rotate speakers. Start the timer for each turn. A repeat or timeout costs one of two team lives. Change categories after a lost life. The last team standing wins.','Winner',1,10],
+['Candy Transfer','One timed relay per team. Move one candy at a time between bowls with chopsticks. Pass the chopsticks after every five candies. Refill the starting bowl if needed. Count transfers.','Candies moved',999,120],
+['Closest Guess','Each team secretly writes one guess. Reveal together. The smaller absolute error earns 1 point. Both score 1 on a tie. Add up the points across questions.','Closest guesses',15,60],
+['Beat the Clock','Take five attempts per team, rotating players. Start the hidden clock and stop it at the target. Record the smallest error in milliseconds for each team. Lower wins.','Best error in milliseconds',9999999,0],
+['Count to 21','Teams alternate saying 1 to 3 consecutive numbers, rotating speakers. The team that says 21 loses a life. Each starts with three lives. Restart at 1 with the opposite team. Last team standing wins.','Winner',1,0],
+['Ping Pong Bounce','Arrange cups worth 1, 2 and 3 points from nearest to farthest. Each team gets 25 throws total, rotating after each throw. Bounce once on the table before landing in a cup.','Team points · 0–75',75,0],
+['Secret Missions','Pass the device privately to each team. Work together to get someone on the opposing team to complete your mission without catching on. At the end, check each successful team.','1 bonus point per successful team',1,0]]
+const prompts={0:['A pizza topping','A country in Europe','Something you pack for a road trip','A yellow food','A sport played with a ball','Something that comes in pairs','A movie with a number in its title','A snack you can eat with one hand','A city beginning with M','Something you might do at midnight','A dessert served cold','Something with wheels','A reason to be late','An animal that swims','Something you would take to a desert island'],3:['Countries without the letter A','Things in a kitchen','Car brands','Movies with one-word titles','Cities beginning with S','Animals with four legs','Things you can wear','Things at an airport','Cities in Asia','Breakfast foods','Things made of wood','Olympic sports','Words ending in ing','Musical instruments','Things you can recycle'],5:[['Seconds in one day?',86400],['Keys on a standard full-size piano?',88],['Minutes in a 365-day year?',525600],['Total dots on a standard pair of dice?',42],['Squares of all sizes on an 8 × 8 chessboard?',204],['Minutes in a week?',10080],['Total points in a perfect game of ten-pin bowling?',300],['Edges on a cube?',12],['Cards in three standard decks without jokers?',156],['Sum of the whole numbers from 1 through 100?',5050],['Minutes in 36 hours?',2160],['Total spots on a double-six domino set of 28 tiles?',168],['Degrees in the interior angles of a hexagon combined?',720],['Different pairs you can make from 12 people?',66],['Seconds in the last 45 minutes of the year?',2700]]}
+prompts[0].push('A board game','A fruit with a pit','A fictional detective','Something found in a hotel room','A flavor of ice cream','A word that rhymes with light','Something you can fold','A mountain range','A kitchen utensil','A song title with a color','Something at a wedding','A sport without a ball','An animal with stripes','A job that requires a uniform','A New Year’s resolution')
+prompts[3].push('Things in a toolbox','Ocean animals','Two-syllable names','Things that float','Cities in Europe','Green vegetables','Things with buttons','Beverages','Things found in a classroom','Things you plug in','Countries beginning with C','Words ending in y','Types of dance','Books made into movies','Foods you eat with a spoon')
+prompts[5].push(['Minutes in a 31-day month?',44640],['Faces on five separate cubes?',30],['Black keys on a standard 88-key piano?',36],['Seconds in two and a half hours?',9000],['Cards in a suit in a standard 52-card deck?',13],['Total pins set up for 12 full racks of ten-pin bowling?',120],['Numbers from 1 to 100 divisible by 3?',33],['Ways to line up five different friends?',120],['Days in 13 full weeks?',91],['Total spaces on a standard 9 × 9 Sudoku grid?',81],['Inches in 10 yards?',360],['Legs on 12 spiders and 5 ants combined?',126],['Degrees the minute hand moves in 25 minutes?',150],['Matches if 15 teams each play every other team once?',105],['Seconds in a seven-day week?',604800])
+function supplies(open=false){
+ const list=[[ids.length+' pens and '+ids.length+' sheets of paper','Don’t Match, Memory Grid and Closest Guess. Phone notes work too.'],['3 plastic cups and a table','Cup Flip uses one cup. Reuse it for Ping Pong Bounce.'],['1 ping pong ball','Ping Pong Bounce. Retrieve it after each throw.'],['2 bowls, 1 pair of chopsticks and candy','Candy Transfer. Try 40–60 pieces or use dry beans. Reset the bowls between turns.']]
+ return '<details class=kit '+(open?'open':'')+'><summary>Party supplies</summary>'+list.map(([t,d],i)=>'<label><input type=checkbox '+(s.kit?.[i]?'checked':'')+' onchange="checkItem('+i+',this.checked)"><span><b>'+t+'</b><br>'+d+'</span></label>').join('')+'<p>All other games need only the shared screen.</p></details>'
+}
+function checkItem(i,v){s.kit??={};s.kit[i]=v;save()}
+function count(i){return s.counts?.[i]??15}
+function countField(i){
+ if(!prompts[i])return ''
+ return '<label>'+({0:'Prompts',3:'Categories',5:'Questions'})[i]+'<select id=amount onchange="setCount(+this.value)">'+prompts[i].map((_,j)=>'<option '+(j+1===count(i)?'selected':'')+'>'+(j+1)+'</option>').join('')+'</select></label>'
+}
+function limits(i){
+ if(i===0||i===5){
+ games[i][3]=count(i)*(i===0?4:1)
+ games[i][2]=(i===0?'Points':'Closest guesses')+' · 0–'+games[i][3]
+ }
+}
+function setCount(n){
+ if(k!==3 && [...(s.scores[k]||[]),...(s.draft[k]||[])].some(v=>Number(v)>n*(k===0?4:1))){
+ $('amount').value=count(k)
+ alert('A score exceeds that count. Lower the score and save it first, or choose a higher count.')
+ return
+ }
+ s.counts??={};s.counts[k]=n;save();limits(k)
+ q=Math.min(q,n-1)
+ if(k!==3){$('scoreTitle').textContent=games[k][2];ids.forEach(j=>$('v'+j).max=games[k][3])}
+ card()
+}
+
+const name=i=>esc(s.names[i]),badge=t=>'<b class=badge>'+t+'</b>',hero=(a,b,c,d='')=>'<div class=hero>'+art+'<div><small>'+a+'</small><h1>'+b+'</h1><p>'+c+'</p>'+d+'</div></div>'
+function page(html,back=true){clearInterval(timer);$('nav').innerHTML=back?btn('Dashboard','home()'):'<small>NYE • 2027</small>';app.innerHTML=html;scrollTo(0,0)}
+
+function setup(){
+ page(hero('Team edition • 2027','Midnight Cup','Two teams. Nine rounds. One secret mission each.')+
+ '<div class="duo entry">'+ids.map(i=>'<section class="side '+(i?'b':'')+'"><small>Team '+(i?'B':'A')+'</small><label><input aria-label="Team '+(i?'B':'A')+' name" maxlength=24 id=n'+i+' value="'+name(i)+'"></label><label>Players · one per line or comma-separated<textarea rows=4 id=r'+i+' placeholder="Optional player names">'+esc(s.rosters[i].join('\n'))+'</textarea></label></section>').join('')+'</div>'+
+ '<div class=wrap>'+btn('Shuffle teams','mix()')+btn(s.started?'Save teams':'Start championship','begin()','go')+'</div><section style="margin-top:18px"><small>How to play</small><p>Choose your own teams or paste all names into one box and shuffle. With seven players you’ll get a 4–3 split. Rotate within each team and give both sides the same time and attempts.</p><b>Win +3 &nbsp; · &nbsp; Draw +1 each &nbsp; · &nbsp; Loss 0</b><p>Each successful secret mission adds 1 point. Keep the device private while dealing missions. Skip any round you like.</p>'+supplies()+'</section>',!!s.started)
+}
+function members(i){return $('r'+i).value.split(/[,\n]/).map(v=>v.trim()).filter(Boolean)}
+function mix(){
+ let all=shuffle(ids.flatMap(members))
+ if(all.length<2)return alert('Enter at least two names in either box.')
+ ids.forEach(i=>$('r'+i).value=all.filter((_,j)=>j%2===i).join('\n'))
+}
+function begin(){
+ let names=ids.map(i=>$('n'+i).value.trim())
+ if(names.includes('')||names[0].toLowerCase()===names[1].toLowerCase())return alert('Use two different team names.')
+ let rosters=ids.map(members)
+ if(rosters.some(a=>a.length)&&rosters.some(a=>!a.length))return alert('Split the players between teams or choose Shuffle teams.')
+ s.names=names;s.rosters=rosters;s.started=true;save();home()
+}
+function pts(k,a,i){return +k===9?a[i]:a[0]===a[1]?1:(a[i]-a[1-i])*(+k===6?-1:1)>0?3:0}
+function home(){
+ let total=ids.map(i=>Object.entries(s.scores).reduce((t,[k,a])=>t+pts(k,a,i),0)),n=Object.keys(s.scores).length,next=games.findIndex((g,i)=>!s.scores[i]),end=s.end
+ let lead=total[0]===total[1]?'Level scores':name(total[0]>total[1]?0:1)
+ page(hero(end?'Final standings':n+' / 10 scored',end?(total[0]===total[1]?'It’s a draw!':lead+' wins!'):'Game night','Win +3 · Draw +1 each · Mission +1',end?btn('Reopen scores','finish(false)','go'):!s.dealt&&!s.scores[9]?btn('Deal missions','play(9)','go'):next>=0?btn('Play '+games[next][0],'play('+next+')','go'):btn('Show results','finish(true)','go'))+
+ '<div class=duo>'+ids.map(i=>'<section class="side '+(i?'b':'')+'"><small>Team '+(i?'B':'A')+'</small><h2>'+name(i)+'</h2><strong>'+total[i]+'</strong> pts<p>'+s.rosters[i].map(esc).join(' · ')+'</p></section>').join('')+'</div>'+supplies()+
+ '<section><h2>Game lineup</h2><p>Round points are shown in team order.</p>'+games.map((g,i)=>btn('<div class=row>'+badge(i===9?'★':i+1)+'<span>'+g[0]+'</span>'+(s.scores[i]?'<b class=done>'+ids.map(j=>pts(i,s.scores[i],j)).join(' – ')+' pts</b>':'Play')+'</div>','play('+i+')','item')).join('')+(!end&&n?btn('Finish championship','finish(true)','wide'):'')+'</section><div class=wrap>'+btn('Edit teams','setup()')+btn('New party','resetParty()')+'</div>',false)
+}
+function finish(v){s.end=v;save();home()}
+function resetParty(){if(confirm('Delete all scores and names for a new party?')){try{localStorage.removeItem(key)}catch{}location.reload()}}
+let k,q,timer,deadline,left,started,showing=false
+const defaults={study:90,6:10}
+function duration(id){return s.times?.[id]??defaults[id]??games[id][4]}
+function timePanel(i){
+ const labels=['Per prompt','Per player','Recall','Per turn','Per player','Per question','Target']
+ if(i>6)return ''
+ function field(id,label){return '<label>'+label+' (sec)<input type=number min=1 max=3600 required id=t'+id+' value="'+duration(id)+'"></label>'}
+ return '<form class=timing onsubmit="changeTime(event)">'+countField(i)+(i===2?field('study','Study'):'')+field(i,labels[i])+'<button>Apply & reset timer</button></form>'
+}
+function changeTime(e){
+ e.preventDefault()
+ s.times??={}
+ s.times[k]=Number($('t'+k).value)
+ if(k===2)s.times.study=Number($('tstudy').value)
+ save()
+ if(prompts[k])clock(duration(k))
+ else if(k===2)memory(false)
+ else if(k===6){started=null;$('result').textContent='Target • '+duration(k)+' s';$('activity').querySelector('button').textContent='Start'}
+ else clock(duration(k))
+}
+function play(i){limits(i);k=i;q=0;started=null;let g=games[i],a=s.draft[i]||s.scores[i]||[]
+page('<section class=game><small>'+(i===9?'Bonus':'Round 0'+(i+1))+'</small><h2>'+g[0]+'</h2><p>'+g[1]+'</p>'+timePanel(i)+'<div id=activity class=center></div><div id=clock class=center></div><br><small id=scoreTitle>'+g[2]+'</small><form onsubmit="score(event)">'+([3,7].includes(i)?ids.map(j=>'<label class=row><span>'+name(j)+'</span><input style="width:28px;height:28px" type=radio required name=winner id=v'+j+' oninput="draft()" '+(Number(a[j])?'checked':'')+'></label>').join(''):ids.map(j=>'<label class=row>'+badge(j+1)+'<span>'+name(j)+'</span><input aria-label="'+name(j)+'" id=v'+j+' oninput="draft()" '+(i===9?'type=checkbox style="width:26px;height:26px" '+(Number(a[j])?'checked':''):'required type=number min='+([3,7].includes(i)?1:0)+' max='+g[3]+' value="'+(a[j]??'')+'"')+'></label>').join(''))+'<button class="go wide">'+(s.scores[i]?'Update scores':'Save scores')+'</button></form>'+(s.scores[i]?btn('Remove round scores','removeRound()','wide'):'')+'</section>')
+if(prompts[i])card()
+else if(i===2)memory(false)
+else if(i===6)$('activity').innerHTML='<div id=result class=prompt>Target • '+duration(6)+' s</div>'+btn('Start','reaction()','go wide')
+else if(i===9)mission()
+else if(g[4])clock(duration(i))}
+function values(){return ids.map(i=>[3,7,9].includes(k)?+$('v'+i).checked:$('v'+i).value)}
+function draft(){s.draft[k]=values();save()}
+function score(e){e.preventDefault();let a=values().map(Number);if([3,7].includes(k)&&new Set(a).size!==ids.length)return alert('Choose a winner.');s.scores[k]=a;delete s.draft[k];s.end=false;save();home()}
+function removeRound(){if(confirm('Remove this round from the standings?')){delete s.scores[k];delete s.draft[k];s.end=false;save();home()}}
+function card(reveal=false){let a=prompts[k].slice(0,count(k)),v=a[q];$('activity').innerHTML='<small>'+(q+1)+' / '+a.length+'</small><div class=prompt>'+(k===5?v[0]+(reveal?'<br><span class=done>'+v[1].toLocaleString()+'</span>':''):v)+'</div><div class=wrap>'+(q?btn('Back','q--;card()'):'')+(k===5?btn(reveal?'Hide':'Reveal answer','card('+!reveal+')','go'):'')+(q<a.length-1?btn('Next','q++;card()'):k===3&&a.length>1?btn('First category','q=0;card()'):'')+'</div>';clock(duration(k))}
+function clock(sec,after){clearInterval(timer);left=sec;let el=$('clock');el.innerHTML='<div class=time id=time>'+sec+'s</div>'+btn('Start timer','toggleTimer()','go')+' '+btn('Reset','restart()')+' '+btn('+30 sec','extendTime()');let run=el.querySelector('button');window.restart=()=>clock(sec,after);window.extendTime=()=>{
+ if(run.textContent==='Pause'){deadline+=30000;left=(deadline-Date.now())/1000}
+ else left+=30
+ $('time').textContent=Math.ceil(left)+'s'
+};window.toggleTimer=()=>{if(run.textContent==='Pause'){clearInterval(timer);left=Math.max(.01,(deadline-Date.now())/1000);run.textContent='Resume';return}deadline=Date.now()+left*1000;run.textContent='Pause';timer=setInterval(()=>{let t=Math.ceil((deadline-Date.now())/1000);$('time').textContent=t>0?t+'s':'Time!';if(t<=0){clearInterval(timer);left=sec;run.textContent='Again';if(after)after()}},70)}}
+function memory(on){clearInterval(timer);$('clock').innerHTML='';$('activity').innerHTML=on?'<div class=deck>'+s.tiles.map(x=>'<div>'+x+'</div>').join('')+'</div>'+btn('Hide & start recall','recall()','wide'):btn('Show grid for '+duration("study")+' seconds','memory(true)','go');if(on){clock(duration("study"),recall);toggleTimer()}}
+function checkGrid(){clearInterval(timer);$('clock').innerHTML='';$('activity').innerHTML='<div class=deck>'+s.tiles.map(x=>'<div>'+x+'</div>').join('')+'</div>'}
+function recall(){ $('activity').innerHTML=btn('Reveal grid to check','checkGrid()','wide');clock(duration(2));toggleTimer()}
+function reaction(){let now=performance.now(),b=$('activity').querySelector('button');if(started===null){started=now;b.textContent='Stop';$('result').textContent='Counting…'}else{let ms=Math.round(now-started);$('result').textContent=(ms/1000).toFixed(3)+' s • Error '+Math.abs(ms-duration(6)*1000)+' ms';started=null;b.textContent='Next attempt'}}
+function mission(open=false){$('activity').innerHTML='<div class=prompt>'+name(q)+'<br>'+(open?s.missions[q]:'Team eyes only')+'</div>'+btn(open?'Hide & pass':'Reveal team mission',open?'pass()':'mission(true)','go')+(!open?'<div class=wrap style="margin-top:12px">'+ids.map(i=>btn(name(i),'q='+i+';mission()')).join('')+'</div>':'')}
+function pass(){if(q===ids.length-1){s.dealt=true;save();home()}else{q++;mission()}}
+s.started?home():setup()
+</script></html>
